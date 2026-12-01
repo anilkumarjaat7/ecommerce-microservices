@@ -1,0 +1,20 @@
+package com.p1.inventoryservice.controller;
+import java.util.*;
+import java.math.BigDecimal;
+import org.springframework.http.*;
+import org.springframework.web.bind.annotation.*;
+import org.springframework.web.server.ResponseStatusException;
+import com.p1.inventoryservice.entity.Inventory;
+import com.p1.inventoryservice.repository.InventoryRepository;
+@RestController
+@RequestMapping("/api/inventory")
+public class InventoryController {
+ private final InventoryRepository repo;
+ public InventoryController(InventoryRepository repo){this.repo=repo;}
+    @GetMapping("/{productId}") public Inventory get(@PathVariable Long productId){return repo.findByProductId(productId).orElseGet(()->new Inventory(productId,0));}
+    @PostMapping("/{productId}/stock") public Inventory add(@PathVariable Long productId,@RequestParam int quantity){if(quantity<0)throw new ResponseStatusException(HttpStatus.BAD_REQUEST,"Quantity must be non-negative");Inventory i=repo.findByProductId(productId).orElse(new Inventory(productId,0));i.setQuantity(i.getQuantity()+quantity);return repo.save(i);}
+    @PutMapping("/{productId}/stock") public Inventory update(@PathVariable Long productId,@RequestParam int quantity){if(quantity<0)throw new ResponseStatusException(HttpStatus.BAD_REQUEST,"Quantity cannot be negative");Inventory i=repo.findByProductId(productId).orElse(new Inventory(productId,0));i.setQuantity(quantity);return repo.save(i);}
+    @PostMapping("/{productId}/reduce") public Inventory reduce(@PathVariable Long productId,@RequestParam int quantity){Inventory i=get(productId);if(quantity<1||i.getQuantity()<quantity)throw new ResponseStatusException(HttpStatus.CONFLICT,"Insufficient stock");i.setQuantity(i.getQuantity()-quantity);return repo.save(i);}
+    @PostMapping("/{productId}/increase") public Inventory increase(@PathVariable Long productId,@RequestParam int quantity){if(quantity<1)throw new ResponseStatusException(HttpStatus.BAD_REQUEST,"Quantity must be positive");Inventory i=repo.findByProductId(productId).orElse(new Inventory(productId,0));i.setQuantity(i.getQuantity()+quantity);return repo.save(i);}
+    private Inventory get(Long id){return repo.findByProductId(id).orElseGet(()->new Inventory(id,0));}
+}

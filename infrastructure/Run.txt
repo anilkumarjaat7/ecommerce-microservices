@@ -1,0 +1,97 @@
+E-commerce Order & Inventory Management System
+
+project mein kya kya smje ge :
+- Redis ki zarurat kab padti hai.
+- RabbitMQ kyu use karte hain.
+- Kafka aur RabbitMQ mein kya difference hai.
+- Microservices ek-dusre se kaise communicate karti hain.
+- High traffic, asynchronous processing aur real-time analytics kaise handle hote hain.
+
+
+
+### Project mein kaun-kaun se Microservices hongi?
+
+Microservice	                               Responsibility
+
+API Gateway	All                                requests routing
+Eureka Server	                               Service discovery
+Config Server	                               Central configuration
+
+Auth Service	                               Login, registration, JWT
+User Service	                               User profiles
+Product Service	                                Product CRUD
+Cart Service	                                Shopping cart
+Order Service	                                Order creation
+Inventory Service	                            Stock management
+Payment Service	                                Payment processing
+Notification Service	                        Email/SMS
+Analytics Service	                            Sales reports
+
+
+
+### Production-style setup mein Eureka aur Gateway ki configuration bhi Config Server se centrally manage kar sakte ho.
+
+
+Application	              Port
+Config Server	          8888
+Eureka Server	          8761
+API Gateway	              8080
+Auth Service	          8081
+Product Service	          8082
+Order Service	          8083
+Inventory Service	      8084
+Payment Service	          8085
+
+
+# start app : Pehle Config Server start karo, uske baad Eureka Server aur finally API Gateway.
+
+
+
+
+### Development Roadmap
+
+1. Phase 1 – Basic Microservices
+   Foundation
+   - Auth Service
+   - User Service
+   - Product Service
+   - Cart Service
+   - Order Service
+   - API Gateway
+   - Eureka Server
+   - MySQL
+   Pehle normal synchronous communication implement karo.
+
+2. Phase 2 – Redis Integration
+   - Product caching
+   - Cache invalidation
+   - Shopping cart
+   - OTP expiration
+   - API rate limiting
+   Students ko pehle Redis ke bina performance issue dikhao, phir Redis implement karwao.
+
+3. Phase 3 – RabbitMQ Integration
+   - Email notifications
+   - Invoice generation
+   - Background processing
+   - Retry mechanism
+   - Dead Letter Queue
+   Pehle synchronous email API banao, phir RabbitMQ lagakar asynchronous processing sikhao.
+
+4. Phase 4 – Kafka Integration
+   - Order events
+   - Kafka topics
+   - Multiple consumers
+   - Sales analytics
+   - Audit logs
+   - Consumer groups
+   Students ko ek event multiple independent services tak pahunchana sikhao.
+   
+5. Phase 5 – Advanced Microservices
+   - Saga Pattern
+   - Transactional Outbox
+   - Circuit Breaker
+   - Distributed Tracing
+   - Centralized Logging
+   - Docker Compose
+   - AWS Deployment

@@ -1,0 +1,5 @@
+com\p1\inventoryservice\messaging\InventoryCommandListener$StockCommand.class
+com\p1\inventoryservice\service\StockAdjustmentService.class
+com\p1\inventoryservice\messaging\InventoryCommandListener$StockResult.class
+com\p1\inventoryservice\config\RabbitConfig.class
+com\p1\inventoryservice\messaging\InventoryCommandListener.class

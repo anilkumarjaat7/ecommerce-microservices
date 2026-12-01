@@ -1,0 +1,6 @@
+com\p1\notificationservice\config\RabbitConfig.class
+com\p1\notificationservice\messaging\OrderConfirmedEvent$OrderLine.class
+com\p1\notificationservice\messaging\OrderConfirmedEvent.class
+com\p1\notificationservice\messaging\OrderNotificationListener.class
+com\p1\notificationservice\service\TwilioSmsService.class
+com\p1\notificationservice\service\InvoicePdfService.class

@@ -1,0 +1,16 @@
+C:\Users\dnowt\Desktop\Anil_Code\ecommerce-platform\services\order-service\src\main\java\com\p1\orderservice\client\CartServiceClient.java
+C:\Users\dnowt\Desktop\Anil_Code\ecommerce-platform\services\order-service\src\main\java\com\p1\orderservice\client\InventoryRabbitClient.java
+C:\Users\dnowt\Desktop\Anil_Code\ecommerce-platform\services\order-service\src\main\java\com\p1\orderservice\client\InventoryServiceClient.java
+C:\Users\dnowt\Desktop\Anil_Code\ecommerce-platform\services\order-service\src\main\java\com\p1\orderservice\client\ProductServiceClient.java
+C:\Users\dnowt\Desktop\Anil_Code\ecommerce-platform\services\order-service\src\main\java\com\p1\orderservice\client\UserServiceClient.java
+C:\Users\dnowt\Desktop\Anil_Code\ecommerce-platform\services\order-service\src\main\java\com\p1\orderservice\config\RabbitConfig.java
+C:\Users\dnowt\Desktop\Anil_Code\ecommerce-platform\services\order-service\src\main\java\com\p1\orderservice\controller\OrderController.java
+C:\Users\dnowt\Desktop\Anil_Code\ecommerce-platform\services\order-service\src\main\java\com\p1\orderservice\entity\Order.java
+C:\Users\dnowt\Desktop\Anil_Code\ecommerce-platform\services\order-service\src\main\java\com\p1\orderservice\entity\OrderOutboxMessage.java
+C:\Users\dnowt\Desktop\Anil_Code\ecommerce-platform\services\order-service\src\main\java\com\p1\orderservice\OrderServiceApplication.java
+C:\Users\dnowt\Desktop\Anil_Code\ecommerce-platform\services\order-service\src\main\java\com\p1\orderservice\repository\OrderOutboxRepository.java
+C:\Users\dnowt\Desktop\Anil_Code\ecommerce-platform\services\order-service\src\main\java\com\p1\orderservice\repository\OrderRepository.java
+C:\Users\dnowt\Desktop\Anil_Code\ecommerce-platform\services\order-service\src\main\java\com\p1\orderservice\service\OrderConfirmedEvent.java
+C:\Users\dnowt\Desktop\Anil_Code\ecommerce-platform\services\order-service\src\main\java\com\p1\orderservice\service\OrderOutboxPersistence.java
+C:\Users\dnowt\Desktop\Anil_Code\ecommerce-platform\services\order-service\src\main\java\com\p1\orderservice\service\OrderOutboxPublisher.java
+C:\Users\dnowt\Desktop\Anil_Code\ecommerce-platform\services\order-service\src\main\java\com\p1\orderservice\service\OrderWorkflowService.java

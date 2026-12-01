@@ -1,0 +1,12 @@
+com\p1\orderservice\repository\OrderOutboxRepository.class
+com\p1\orderservice\entity\OrderOutboxMessage.class
+com\p1\orderservice\client\UserServiceClient.class
+com\p1\orderservice\service\OrderConfirmedEvent.class
+com\p1\orderservice\client\InventoryRabbitClient$StockCommand.class
+com\p1\orderservice\service\OrderOutboxPersistence.class
+com\p1\orderservice\service\OrderOutboxPublisher.class
+com\p1\orderservice\config\RabbitConfig.class
+com\p1\orderservice\service\OrderConfirmedEvent$OrderLine.class
+com\p1\orderservice\client\InventoryRabbitClient.class
+com\p1\orderservice\client\InventoryRabbitClient$StockResult.class
+com\p1\orderservice\client\UserServiceClient$UserProfile.class

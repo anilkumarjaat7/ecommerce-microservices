@@ -1,0 +1,7 @@
+C:\Users\dnowt\Desktop\Anil_Code\ecommerce-platform\services\inventory-service\src\main\java\com\p1\inventoryservice\config\RabbitConfig.java
+C:\Users\dnowt\Desktop\Anil_Code\ecommerce-platform\services\inventory-service\src\main\java\com\p1\inventoryservice\controller\InventoryController.java
+C:\Users\dnowt\Desktop\Anil_Code\ecommerce-platform\services\inventory-service\src\main\java\com\p1\inventoryservice\entity\Inventory.java
+C:\Users\dnowt\Desktop\Anil_Code\ecommerce-platform\services\inventory-service\src\main\java\com\p1\inventoryservice\InventoryServiceApplication.java
+C:\Users\dnowt\Desktop\Anil_Code\ecommerce-platform\services\inventory-service\src\main\java\com\p1\inventoryservice\messaging\InventoryCommandListener.java
+C:\Users\dnowt\Desktop\Anil_Code\ecommerce-platform\services\inventory-service\src\main\java\com\p1\inventoryservice\repository\InventoryRepository.java
+C:\Users\dnowt\Desktop\Anil_Code\ecommerce-platform\services\inventory-service\src\main\java\com\p1\inventoryservice\service\StockAdjustmentService.java

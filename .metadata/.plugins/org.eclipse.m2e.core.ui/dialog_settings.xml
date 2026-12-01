@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<section name="Workbench">
+	<section name="MavenProjectImportWizardPage">
+		<list key="rootDirectory">
+			<item value="C:\Users\dnowt\Desktop\Anil_Code\ecommerce-platform\infrastructure\eureka-server"/>
+			<item value="C:\Users\dnowt\Desktop\Anil_Code\ecommerce-platform\infrastructure\config-server"/>
+			<item value="C:\Users\dnowt\Desktop\Anil_Code\ecommerce-platform\infrastructure\api-gateway"/>
+			<item value="C:\Users\dnowt\Desktop\Anil_Code\ecommerce-platform\services\user-service"/>
+			<item value="C:\Users\dnowt\Desktop\Anil_Code\ecommerce-platform\services\product-service"/>
+			<item value="C:\Users\dnowt\Desktop\Anil_Code\ecommerce-platform\services\payment-service"/>
+			<item value="C:\Users\dnowt\Desktop\Anil_Code\ecommerce-platform\services\order-service"/>
+			<item value="C:\Users\dnowt\Desktop\Anil_Code\ecommerce-platform\services\notification-service"/>
+			<item value="C:\Users\dnowt\Desktop\Anil_Code\ecommerce-platform\services\inventory-service"/>
+			<item value="C:\Users\dnowt\Desktop\Anil_Code\ecommerce-platform\services\cart-service"/>
+			<item value="C:\Users\dnowt\Desktop\Anil_Code\ecommerce-platform\services\auth-service"/>
+		</list>
+		<list key="projectNameTemplate">
+			<item value="[artifactId]"/>
+			<item value="[artifactId]-TRUNK"/>
+			<item value="[artifactId]-[version]"/>
+			<item value="[groupId].[artifactId]"/>
+			<item value="[groupId].[artifactId]-[version]"/>
+			<item value="[name]"/>
+		</list>
+	</section>
+	<section name="org.eclipse.m2e.core.pom.overview">
+	</section>
+	<section name="org.eclipse.m2e.core.pom.dependencies">
+	</section>
+</section>

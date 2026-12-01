@@ -1,0 +1,221 @@
+package com.p1.service;
+
+
+
+import java.nio.charset.StandardCharsets;
+import java.security.MessageDigest;
+import java.security.SecureRandom;
+import java.time.LocalDateTime;
+import java.util.Base64;
+
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.security.authentication.AuthenticationManager;
+import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
+import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+import com.p1.dto.AuthResponse;
+import com.p1.dto.LoginRequest;
+import com.p1.dto.RegisterRequest;
+import com.p1.entity.AuthUser;
+import com.p1.entity.RefreshToken;
+import com.p1.enums.Role;
+import com.p1.repository.AuthUserRepository;
+import com.p1.repository.RefreshTokenRepository;
+
+
+
+@Service
+public class AuthService {
+
+    private final AuthUserRepository userRepository;
+
+    private final RefreshTokenRepository refreshRepository;
+
+    private final PasswordEncoder passwordEncoder;
+
+    private final AuthenticationManager authenticationManager;
+
+    private final JwtService jwtService;
+
+    private final SecureRandom secureRandom = new SecureRandom();
+
+    @Value("${app.jwt.refresh-expiration}")
+    private long refreshExpiration;
+
+    public AuthService(
+            AuthUserRepository userRepository,
+            RefreshTokenRepository refreshRepository,
+            PasswordEncoder passwordEncoder,
+            AuthenticationManager authenticationManager,
+            JwtService jwtService) {
+
+        this.userRepository = userRepository;
+        this.refreshRepository = refreshRepository;
+        this.passwordEncoder = passwordEncoder;
+        this.authenticationManager = authenticationManager;
+        this.jwtService = jwtService;
+    }
+
+    // REGISTER
+
+    @Transactional
+    public AuthResponse register(RegisterRequest request) {
+
+        if (userRepository.existsByEmail(request.getEmail())) {
+            throw new IllegalArgumentException(
+                    "Email already registered");
+        }
+
+        AuthUser user = new AuthUser();
+
+        user.setEmail(request.getEmail().trim().toLowerCase());
+        user.setPassword(
+                passwordEncoder.encode(request.getPassword()));
+
+        // Public registration always creates USER.
+        user.setRole(Role.USER);
+
+        userRepository.save(user);
+
+        return createTokens(user);
+    }
+
+    // LOGIN
+
+    @Transactional
+    public AuthResponse login(LoginRequest request) {
+
+        authenticationManager.authenticate(
+                new UsernamePasswordAuthenticationToken(
+                        request.getEmail().trim().toLowerCase(),
+                        request.getPassword()
+                )
+        );
+
+        AuthUser user = userRepository.findByEmail(
+                request.getEmail().trim().toLowerCase()
+        ).orElseThrow();
+
+        return createTokens(user);
+    }
+
+    // GENERATE ACCESS + REFRESH TOKEN
+
+    private AuthResponse createTokens(AuthUser user) {
+
+        String accessToken = jwtService.generateToken(
+                user.getEmail(),
+                user.getRole().name()
+        );
+
+        String refreshToken = generateRefreshToken();
+
+        RefreshToken refresh = new RefreshToken();
+
+        refresh.setUser(user);
+        refresh.setTokenHash(hashToken(refreshToken));
+        refresh.setExpiryDate(
+                LocalDateTime.now().plusSeconds(refreshExpiration));
+
+        refreshRepository.save(refresh);
+
+        return new AuthResponse(
+                accessToken,
+                refreshToken,
+                "Bearer",
+                jwtService.getExpiration(),
+                user.getEmail(),
+                user.getRole().name()
+        );
+    }
+
+    // REFRESH TOKEN
+
+    @Transactional
+    public AuthResponse refresh(String rawToken) {
+
+        String tokenHash = hashToken(rawToken);
+
+        RefreshToken oldToken = refreshRepository
+                .findByTokenHash(tokenHash)
+                .orElseThrow(() ->
+                    new IllegalArgumentException(
+                        "Invalid refresh token"));
+
+        if (oldToken.isRevoked()
+                || !oldToken.getExpiryDate().isAfter(
+                        LocalDateTime.now())) {
+
+            throw new IllegalArgumentException(
+                    "Refresh token expired or revoked");
+        }
+
+        AuthUser user = oldToken.getUser();
+
+        if (!user.isEnabled()) {
+            throw new IllegalArgumentException(
+                    "User account is disabled");
+        }
+
+        // Rotate old refresh token
+        oldToken.setRevoked(true);
+
+        refreshRepository.save(oldToken);
+
+        // Generate new token pair
+        return createTokens(user);
+    }
+
+    // LOGOUT
+
+    @Transactional
+    public void logout(String rawToken) {
+
+        String tokenHash = hashToken(rawToken);
+
+        refreshRepository.findByTokenHash(tokenHash)
+                .ifPresent(token -> {
+
+                    token.setRevoked(true);
+
+                    refreshRepository.save(token);
+                });
+    }
+
+    // GENERATE SECURE RANDOM TOKEN
+
+    private String generateRefreshToken() {
+
+        byte[] bytes = new byte[64];
+
+        secureRandom.nextBytes(bytes);
+
+        return Base64.getUrlEncoder()
+                .withoutPadding()
+                .encodeToString(bytes);
+    }
+
+    // HASH REFRESH TOKEN
+
+    private String hashToken(String token) {
+
+        try {
+
+            MessageDigest digest =
+                    MessageDigest.getInstance("SHA-256");
+
+            byte[] hash = digest.digest(
+                    token.getBytes(StandardCharsets.UTF_8));
+
+            return Base64.getEncoder()
+                    .encodeToString(hash);
+
+        } catch (Exception e) {
+
+            throw new IllegalStateException(
+                    "Unable to hash refresh token", e);
+        }
+    }
+}

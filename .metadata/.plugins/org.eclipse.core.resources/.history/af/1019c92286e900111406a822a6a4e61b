@@ -1,0 +1,45 @@
+spring.application.name=auth-service
+
+
+
+#
+#server.port=8081
+#
+#spring.datasource.url=jdbc:mysql://localhost:3306/auth_db
+#spring.datasource.username=root
+#spring.datasource.password=9928
+#
+#spring.datasource.driver-class-name=com.mysql.cj.jdbc.Driver
+#
+#spring.jpa.hibernate.ddl-auto=update
+#spring.jpa.show-sql=true
+#spring.jpa.properties.hibernate.format_sql=true
+
+
+spring.application.name=auth-service
+
+server.port=8081
+
+# MySQL Configuration
+spring.datasource.url=jdbc:mysql://localhost:3306/auth_db
+spring.datasource.username=root
+spring.datasource.password=9928
+
+spring.datasource.driver-class-name=com.mysql.cj.jdbc.Driver
+
+# JPA Configuration
+spring.jpa.hibernate.ddl-auto=update
+spring.jpa.show-sql=true
+spring.jpa.properties.hibernate.format_sql=true
+
+# JWT Configuration
+app.jwt.secret=uiweyriuwyieufhduicehcudhhfrhbrhrfj
+app.jwt.expiration=900000
+app.jwt.refresh-expiration=604800
+
+# 15 minutes access token
+# 7 days refresh token
+
+# Error Configuration
+server.error.include-message=never
+server.error.include-stacktrace=never
